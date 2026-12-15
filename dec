@@ -4,6 +4,108 @@ Created AI Agents for Recommendation Systems
 
 
 
+build large scale ML systems from the ground up. You care about making safe, steerable, trustworthy systems. As a Research Engineer, you'll touch all parts of our code and infrastructure, whether that's making the cluster more reliable for our big jobs, improving throughput and efficiency, running and designing scientific experiments, or improving our dev tooling. You're excited to write code when you understand the research context and more broadly why it's important.
+
+
+
+
+Design and implement evaluation methodologies for assessing AI model capabilities relevant to engineering and applied science research and applications
+Design realistic tasks and training environments, and curate data from your field
+Develop and validate simulations and computational tools for your field, and calibrate them against real-world data
+Work with industry partners, manufacturers, and labs to build and test what Claude invents, designs, and engineers, and bring that real-world feedback into evaluation and training
+Think through how Claude's engineering capabilities can permeate the real world: where they can have the most impact across industry and research, and what it takes to get them adopted
+Advise the team on which problems, tools, and workflows matter most in your field
+Collaborate with domain experts and partners to establish benchmarks and gather high-quality data for training
+Translate between engineering domain knowledge and machine learning objectives
+
+
+
+
+Conduct research in areas such as pretraining data-filtering and datamix design, understanding how pretraining affects alignment generalization, pretraining-time alignment and safety evals, and safer model architectures
+
+Help productionize existing techniques to improve or monitor alignment, improving efficiency and reliability
+
+Work with other teams to derisk the alignment impacts of proposed interventions and develop safer variants of training techniques
+
+Collaborate closely with teams outside of pretraining, such as our core alignment and interpretability teams, to support with pretraining experiments and build on their research
+
+
+
+Our system changes as fast as the research does, correctness under failure matters as much as throughput, and the best solutions often come from understanding the ML workload well enough to know which guarantees it actually needs. Strong candidates have built and run large distributed systems, care about getting the details right, and want to apply that experience to a workload that is very large, very heterogeneous, and changing quickly.
+Key responsibilities
+
+    Design, build, and operate the distributed systems that run RL at scale, across training, sampling, and environment execution
+    Find and remove whatever currently limits the system, whether it's scheduling, data movement, storage, networking, or coordination
+    Build fault tolerance into every layer: failure detection, isolation, and recovery that keep long-running jobs making progress without human intervention
+    Design resource management and autoscaling so that compute follows demand as a run's needs shift
+    Build observability that makes it possible to understand what a run is doing and why it slowed down, stalled, or produced unexpected results
+    Build automation that detects and remediates common problems, and design interfaces that let engineers and automated tools operate runs safely
+    Work with researchers and performance engineers to make sure systems changes preserve training correctness and don't introduce subtle nondeterminism
+    Remove classes of failure at their source through incident review, testing, and redesign, and write clear design documents for what you build
+
+
+Key responsibilities
+
+    Identify capability gaps in our models and turn them into a research agenda
+    Own the end-to-end process of creating RL environments, from task sourcing and reward design through training, using both real-world and synthetic data
+    Collaborate with domain experts to design data pipelines
+    Develop and improve QA frameworks to catch reward hacking and ensure env quality
+    Run generalization experiments to measure how data strategy changes improve model capabilities
+    Partner with other RL research teams and product teams to align on capability goals
+
+Minimum qualifications
+
+    Have experience with fine-tuning large language models for specific domains or real-world use cases
+    Have experience with reinforcement learning, reward design, or training data curation for LLMs
+    Have a track record of setting your own direction and delivering on ambiguous, high-stakes work with little oversight, such as by running your own team, research program, or company
+    Can turn deep technical understanding into clear strategic recommendations that influence senior, non-technical leaders
+    Think rigorously about how quickly AI capabilities are advancing and are ready to plan around the possibility that transformative AI arrives soon
+    Find value in reading through datasets to understand them and spot issues
+    Are excited about a role that combines hands-on applied research with strategy and influence
+
+
+
+Responsibilities:
+
+    Build and maintain the specialized inference and training infrastructure that powers interpretability research - including instrumented forward/backward passes, activation extraction, and steering vector application
+    Resolve scaling and efficiency bottlenecks through profiling, optimization, and close collaboration with peer infrastructure teams
+    Design tools, abstractions, and platforms that enable researchers to rapidly experiment without hitting engineering barriers
+    Help bring interpretability research into production safety audits - with real deadlines and high reliability expectations
+    Work across the stack - from model internals and accelerator-level optimization to user-facing research tooling
+
+Design and implement large-scale infrastructure systems to support AI scientist training, evaluation, and deployment across distributed environments
+Identify and resolve infrastructure bottlenecks impeding progress toward scientific capabilities
+Develop robust and reliable evaluation frameworks for measuring progress towards scientific AGI.
+Build scalable and performant VM/sandboxing/container architectures to safely execute long-horizon AI tasks and scientific workflows
+Collaborate to translate experimental requirements into production-ready infrastructure
+Develop large scale data pipelines to handle advanced language model training requirements
+Optimize large scale training and inference pipelines for stable and efficient reinforcement learning
+
+
+
+
+As a Research Engineer within Reinforcement Learning, you will collaborate with a diverse group of researchers and engineers to advance the capabilities and safety of large language models. This role blends research and engineering responsibilities, requiring you to both implement novel approaches and contribute to the research direction. You'll work on fundamental research in reinforcement learning, creating 'agentic' models via tool use for open-ended tasks such as computer use and autonomous software generation, improving reasoning abilities in areas such as mathematics, and developing prototypes for internal use, productivity, and evaluation.
+Representative projects:
+
+    Architect and optimize core reinforcement learning infrastructure, from clean training abstractions to distributed experiment management across GPU clusters. Help scale our systems to handle increasingly complex research workflows.
+    Design, implement, and test novel training environments, evaluations, and methodologies for reinforcement learning agents which push the state of the art for the next generation of models.
+    Drive performance improvements across our stack through profiling, optimization, and benchmarking. Implement efficient caching solutions and debug distributed systems to accelerate both training and evaluation workflows.
+    Collaborate across research and engineering teams to develop automated testing frameworks, design clean APIs, and build scalable infrastructure that accelerates AI research.
+
+
+Own critical aspects of our production pretraining pipeline, including model operations, performance optimization, observability, and reliability
+Debug and resolve complex issues across the full stack—from hardware errors and networking to training dynamics and evaluation infrastructure
+Design and run experiments to improve training efficiency, reduce step time, increase uptime, and enhance model performance
+Respond to on-call incidents during model launches, diagnosing problems quickly and coordinating solutions across teams
+Build and maintain production logging, monitoring dashboards, and evaluation infrastructure
+Add new capabilities to the training codebase, such as long context support or novel architectures
+Collaborate closely with teammates across SF and London, as well as with Tokens, Architectures, and Systems teams
+Contribute to the team's institutional knowledge by documenting systems, debugging approaches, and lessons learned
+
+
+
+
+
 
 
 
