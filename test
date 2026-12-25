@@ -1,0 +1,323 @@
+**Person 2:** Yeah. Sorry for late.
+
+**Person 1:** Yeah, no worries, no worries. How are you doing?
+
+**Person 2:** We had a sev last night and I slept at 4:00 a.m.
+
+**Person 1:** Oh god. Wait, sorry. Was there another sev zero? I thought I saw that.
+
+**Person 2:** No sev zero, it was sev three, but it's a free code. Fatal sev. The online training job failed. Keep failing since last 5:00 p.m.
+
+**Person 1:** Oh god.
+
+**Person 2:** 5:00 p.m. yesterday, yes.
+
+**Person 1:** Okay, I'm sorry to hear that. If you need if you want to get some sleep...
+
+**Person 2:** It's okay, it's okay.
+
+**Person 1:** Okay, yeah.
+
+**Person 2:** Oh, it's a self job. So it's already fixed.
+
+**Person 1:** Okay. Um, yeah, I just wanted to go over some updates and results. Um, I shared with you an update on the new
+
+**Person 2:** Yeah, I'm sorry. I haven't got time to read it. I saw you shared it last night and a very, I mean not late, it's morning, right?
+
+**Person 1:** Yeah, yeah. I can give the very, very quick recap. So basically, I followed up on several of the suggestions that you had said. I added TS encoding. I did I corrected the cutoff this time. It's I used five minutes, which is what I believe you guys also used. Um, I still used I did an experiment with um I still at 50, but later on I did a um I increased it to 200. It's towards the end. Uh, but basically the setting is that I um I repeated everything except I made sure that the cutoff time was corrected, the buffer time. And what the main takeaway is what I am seeing right now just based on the results. Um, it seems like L it's uh L the very last layer, L2W0, and then L0W0. Sorry, let me go to that table. If you go
+
+**Person 2:** I think L2W0 is best.
+
+**Person 1:** Yes. Also L0W0, sorry, the table is um uh it should also be L0. So the consensus is that we might get the best results, better results, if we just take out the entire
+
+**Person 2:** Do you have the do you have the uh can you add the uh the impression level NE uh for each layer in the same table?
+
+**Person 1:** I have the eval NE. If you go to 3.
+
+**Person 2:** I mean the impression level NE. So this is a this is EBF, right?
+
+**Person 1:** Yes.
+
+**Person 2:** And if you add the impression level NE into the same row
+
+**Person 1:** Okay.
+
+**Person 2:** as new column, so you can see how much difference from uh the EBF level NE versus impression level NE, because I was uh I think a lot of people believe impression level NE may provide uh reliable NE signal, but uh yeah, I would like to see if that's still hold.
+
+**Person 1:** Oh, all right. I see what you're doing. Okay, okay. I can add that. Um, okay. So that's a good idea.
+
+**Person 2:** Yeah. Uh, yeah, so uh I think the the whole doc I read come section is a um I think you have you already have all the results. It just needed some some uh uh some improvement of the I mean of the writeup. I've uh Okay, I see you have the data setup.
+
+**Person 2:** Results. Yeah, can you can you go through the results? Uh maybe I can we can discuss like when you when you uh when you go through it.
+
+**Person 1:** Okay. Yeah, let me go through each section of the results. Um, basically to to to super recap the new model, what I am doing is I added uh TS encoding and um what ended up happening, sorry, let me pull up my notes so I don't forget.
+
+**Person 2:** You can share share screen.
+
+**Person 1:** Yeah, sorry. One second. Just trying to look for something. Um Okay. Let me share screen and then let me paste this here. Okay. Can Are you able to see my screen?
+
+**Person 2:** Not yet.
+
+**Person 1:** Okay.
+
+**Person 2:** Yes, I can see it now.
+
+**Person 1:** So just a super recap, um, what I did is for each past event in the user's history, um, it uses the event's commit time and it computes the age, gap in neighboring events and position, and then the vectors are summed and added to the event's representation, which is what AFCMF does. Um, so let me go through the results. This first part of the results is just comparing, um, like if you used all seven together versus just the FSQ or joint and the dense. Um, basically what we are seeing is that still FSQ alone is better than using all seven individually, but later on towards the section 3.5, that's where I split them up like into like the 2 to the 7 subsets to figure out which combination was the best. Um, so this first part is just going over what happens if we just look at
+
+**Person 2:** Yeah, I have a quick question. Why seven layers codes is worse than the joint compression?
+
+**Person 1:** Good question. I don't have a solid explanation on that. It's work It's all seven together like if you compress them are worse, but it's better if you removed the compressions from L1, which is what the bottom part are showing. Sorry, that's comparison. That's what the last uh parts are showing. It's better if you take out L1 entirely. So my my current hypothesis, and I don't have a very
+
+**Person 2:** No, it's none of them better, right? So it's all of them worse than the FSQ 384.
+
+**Person 1:** No, no. L0 seems to be better. If you I think if you use, sorry, the very last layer or the very last and the very first one, then you might get better results. That's my current um
+
+**Person 2:** No, how
+
+**Person 1:** intuition.
+
+**Person 2:** No, I think this result doesn't support it. The result supports every single layers you remove will actually like reduce the gain. But uh
+
+**Person 1:** Oh, I see. You're
+
+**Person 2:** It's improved by um removed L1 L0W1 and L1W0.
+
+**Person 1:** Yes. So my I want to I want to I want to do the scale up experiment on a GPU.
+
+**Person 2:** Can you double check the quality of L0W1 and L1W0? What's the quality of them?
+
+**Person 1:** Sorry, what do you mean by quality in this case? Like saturation or
+
+**Person 2:** What is structural saturation?
+
+**Person 1:** What I So the way I'm defining saturation is what I tried to explain last time poorly. Let me go back to that table. Basically
+
+**Person 2:** Yeah, so standard like you're you can you can calculate the uh the NE uh and uh yeah, the distribution standard deviation and they are uh uh So, I don't think that's this is called saturation. Why is
+
+**Person 1:** Because if you look at the very last one, it's very saturated for negative one and one compared to the other layers. That's how I'm defining saturation.
+
+**Person 2:** No, no. That's not I mean that's I never heard it, but uh it's not it's not surprising.
+
+**Person 1:** Right. Because there's no
+
+**Person 2:** Any neural net model, if you have binary classification problem, the top layers will look like this.
+
+**Person 1:** It's before the normalization, yes. Basically, yeah.
+
+**Person 2:** Right. Um uh so I I don't I don't I don't yeah, I from this plot, I don't see any problem with L0W1 and L1W0.
+
+**Person 1:** Yeah.
+
+**Person 2:** Uh it looks equally good as uh probably L0W0 or L0W2.
+
+**Person 1:** That's It looks very similar. Yeah, that's a fair um
+
+**Person 2:** Uh. Well, so so then the the quality should be from the uh should be from the NE probe per layer NE probe, like at the impression level. If the if the if the equally good um at uh like on the impression level, um then that's something interesting.
+
+**Person 1:** Okay. I see I see what you're doing. So basically what I should
+
+**Person 2:** Do you have that result? I think you should have that result in the other doc.
+
+**Person 1:** I don't think it's correct though. Let me
+
+**Person 2:** Why is
+
+**Person 1:** That was before the cutoff if I remember correctly. If I didn't do that right, this was no sorry, that's the prediction
+
+**Person 2:** No, impression level, there's no such thing called cutoff.
+
+**Person 1:** Oh, right. Sorry, this is from an old logging, I think. This isn't the same table that I used. So
+
+**Person 2:** Uh, yeah, can you can you can you have that one like uh it should be very fast.
+
+**Person 1:** Yeah. So, I can do the impression level, uh but as a main follow-up, what you uh what I got inspired from is we should do the impression level and also what the NE probes are saying. We should get those NE. Yeah.
+
+**Person 2:** Yeah. And you just said this doc was generated using different table, then why you argue those two from the saturation or something like matter?
+
+**Person 1:** That's the only thing I can go off of right now based on differences.
+
+**Person 2:** It's a different table, like different jobs, right?
+
+**Person 1:** No, no. So this one is actually the same table for the impression level was a while ago. This this these results and are it's the same table for this result.
+
+**Person 2:** Wait, this is this is same doc, right? So the the you mean the one wrong while ago and this plot is the same same doc.
+
+**Person 1:** Right. The impression is a different table that I logged the embeddings.
+
+**Person 2:** I see. Uh yeah, so can you make sure there's consistent?
+
+**Person 1:** Yes, yes, sorry. This it was a while ago before we made the corrections to pivot to EBFs. It was only one day. That's why. So I can quickly do an impression level assessment and follow up on a um what you mentioned before, add a column showcasing the impression NE and also what the probes are saying.
+
+**Person 2:** Yeah, sounds good. Uh
+
+**Person 1:** But I actually Wait, if I'm using the probe, so just just to clarify on the quality, could you dive deep on besides doing a
+
+**Person 2:** Yeah, for the quality, I think this is already show this, right? So this one
+
+**Person 1:** Yeah.
+
+**Person 2:** a quick scrub Sorry. I think you like scroll down. Sorry. Sorry, scroll down. Uh you already passed it again. So scroll up. Sorry, sorry. Up. Up. Sorry. Up. Yeah, here. From of the the figure five.
+
+**Person 1:** Oh, okay. Figure five. Me trying to increase it.
+
+**Person 2:** Yeah, I think the another suggestion is you don't need to duplicate the result with your table and the plot. Uh is not generally good. Uh if you have plot, no table. If you have table, no plot. Um and you can if if you just want to complete uh you can add it to the appendix, but nobody going to read it.
+
+**Person 1:** Yeah, yeah. I I put the duplication just for visual and numerical.
+
+**Person 2:** No, this is not just very bad uh if you are trying to convince people like with this, then people just were very overwhelmed. But yeah, this plot showing that zero L0W1 and L1W0 are worst.
+
+**Person 1:** Figure five. All right. I see. I see that. Um
+
+**Person 2:** Yeah, that's that's actually uh suggesting the similar trend as you observed for EBF level probe. It's actually I think it's a good thing, right? So, uh I don't see why it hurt NE. It is just bad, but it doesn't shouldn't hurt NE. Why is it hurting NE? Um can you actually do another thing? So, you can calculate the correlation between L1 and others, like between those two and others. Like if you have a heat map of the correlation. Uh oh, you already have it. Uh yes. Let me see. Let's see the linear What is the CK? It looks very
+
+**Person 1:** CK uh my memory's dragging. Uh CK was the forgot which one that one was. Sorry.
+
+**Person 2:** See, yeah, it's the central alignment kernel.
+
+**Person 1:** Um Sorry.
+
+**Person 2:** Oh, can you go back to it? Uh it's Okay, can you go back to it? Yes. Uh yeah, it's a it's a it's a normalized dot product. Okay, got it.
+
+**Person 1:** Yeah. Now now I remember.
+
+**Person 2:** It's a normalized dot product and it was Frobenius norm. Uh Why is it not L2 norm? Um Yeah, likely because it's a matrix. Uh Oh yeah, Frobenius norm is L2 norm in in vectors. Yes. Okay. They're They're equivalent. Um yeah, it's just in basically normal um um uh what's it called? What's it called? Uh yeah, this is correlation. So, yes. I just forgot the name. The Pearson correlation. Um yeah, it's Pearson correlation. Uh point one L0W1 and uh L0 L1W I don't see any difference, right? So the L0W1 actually have okay correlation.
+
+**Person 1:** Oh, one.
+
+**Person 2:** Yes. Another interesting I find is uh it doesn't matter. Yeah, I can't see anything from this. Yeah, it seems like zero correlation, but uh it's not significantly different from others, right? So it's just like they have poor NE. So likely it it rank rank collapse. So you can Do you have a rank?
+
+**Person 1:** I should have that. All right, where's the
+
+**Person 2:** Yes, effective rank. Um yeah, those two have worse rank. But L2W1 also have very poor rank. It's a collapse. And L2W1 is is good, right?
+
+**Person 1:** No, no. L2W0 was the one that was good.
+
+**Person 2:** How about the one? L2W1. Can you go back to the EBF probe and uh Yeah, I think so like presenting all the results is a is a way like you're uh uh you are you are executor um but organize as a story. And uh collect all the uh supporting data point to your argument. That's what scientist or like like ML engineer should actually do. Like I'm trying to maybe help you like go through this process and uh maybe you can you can follow the similar thought process like uh to uh collect all the supporting uh data points.
+
+**Person 1:** Yeah, I know this is all raw. Like if this was paper, then you would have to make it a story as a narrative. It's just this is like raw like putting everything out.
+
+**Person 2:** Yeah, so it won't be the one you share to people because uh for paper or whatever you write if the document is uh it need to be uh uh story. Yes. You need to have a story line. So, yeah. So can you show the L2W1? L2W1 um is that could be Yeah, I think you have a per-layer uh results.
+
+**Person 1:** Yeah, uh this is per-layer results. Cuz I remember L2W0 was the one that was
+
+**Person 2:** Yeah, but L2W1 is very bad in terms of the rank. Uh I would like to see if that um if how much gain they they have. Oh, yeah, the last one. Oh, they still have plus 3.88 and you get. It's second best.
+
+**Person 2:** Yeah, right. So the rank itself cannot It's not It's not Right. So the the rank itself is not pointing to the to the like highest uh NE. highest the feature importance. That's a a bit of surprising. Um do you do you know like what dimension for L2W1? Is it similar to L1W1?
+
+**Person 1:** So L2W1 is it similar to L2 Sorry, let me say this.
+
+**Person 2:** Is it similar dimension as others?
+
+**Person 1:** Which one? L2
+
+**Person 2:** The L2W1 have low rank, right?
+
+**Person 1:** Okay, yeah.
+
+**Person 2:** Have a rank 10. And uh yeah, I want to know if it's a dimension is very small.
+
+**Person 1:** Their dimensions are not the same. Um, that that is a key factor that I remembered.
+
+**Person 2:** It shouldn't be that difference, right?
+
+**Person 1:** I I remember they were not the same. Sorry, I should have
+
+**Person 2:** Do you have dimensions somehow somewhere?
+
+**Person 1:** It's in my notes. Sorry. I know one place I can find it. Sorry, let me Wait, here it is. They should not be the same. Let's see if it's here as well. So it's easier to see, you know. Okay, it's not that table. I know I recorded it somewhere. Cuz I was thinking about this um cuz I noticed it. But they're they're
+
+**Person 2:** Yeah, what's what's the dimension uh can you SNN? Uh I'll put it It's one Oh, it's 1,000.
+
+**Person 1:** If my memory is correct, the very last one should be bigger than the others. But I know they're not the same. Um, I can I can quickly get this.
+
+**Person 2:** It's smaller. It should be smaller. It should all back bottleneck. Uh
+
+**Person 1:** What was two 2 3 3, right? Wasn't that the order?
+
+**Person 2:** 2 3 was it 2 3 3?
+
+**Person 1:** Um, basically, um, we have How do I say this? For the SNN output, there's three subblocks. It's
+
+**Person 2:** Yeah.
+
+**Person 1:** Yeah, sorry. I wrote this down somewhere. Um, oh sorry. Three two oh sorry, three two two. That's that's the order. Okay. Three two two. Yeah. So, it If my memory was correct, I thought the last one was bigger, but I can quickly get this as well. Um,
+
+**Person 2:** Last one is bigger. So then they have a reverse bottleneck. That's pretty surprising. A neural network will look like that. So which means the top layer actually have bigger dimension and bottom layer have lower dimension. That's Or you name it reversely. L1 is the No. L0 is always bottom, right? So it's close to input.
+
+**Person 1:** Yes, L0 is closer to input. L2, that's been consistent with all my notes and notations.
+
+**Person 2:** Yeah.
+
+**Person 1:** Just quickly get this. I thought I wrote it down. I remember cuz I was thinking about the compression now I remember. I was thinking about what compression factor I wanted to use for the individual SNNs and I made sure they were all the same. Okay, here here it was. So what you mean by you mean the width, right? That's what you were looking for.
+
+**Person 2:** Yes.
+
+**Person 1:** Yeah, so it's it's twice as much, the last two. For L1 and L2, it's twice as big.
+
+**Person 2:** Okay, so that's a two 20 okay, 20 Okay, then that's the rank doesn't make sense. The rank is so bad. Um, but the rank is so bad has big sense. The rank because it's very close to the top layer. Um, Okay, so that's interesting finding actually. Uh, can Yeah, I have some interpretation of this, but uh I think how to justify the result. Uh, do you have the uh do you have the um do you have the share arc output logged? I think that's uh
+
+**Person 1:** I have the dense. I should have the I have the dense output. Uh, let me see.
+
+**Person 2:** Yeah, I think that's it. Yeah, that's that's a um let's move on and uh um I think the story is the the last layer actually con contains the label information, so it may help um because it's is it close to the top. Um, but I don't know how to how to experiment it, how to justify the hypothesis.
+
+**Person 1:** Without running the like we're looking for interpretability, right? Not just let's use the last layer and see if it's get better any game. We want to figure out what's the reasoning.
+
+**Person 2:** Yeah, we want to we want to actually give a general recommendation like what layer we want to select in the future because the actual model will have maximum layers in this. This is small at the model. So, um yeah, that information uh is more va- valuable.
+
+**Person 1:** Yeah, and the only
+
+**Person 2:** than the individual layers.
+
+**Person 1:** Yeah, and the only thing I can think of that stood out was the distribution. I think that was the only thing that I can think of. Um, and I didn't store the share arc, but I can I guess what what were you thinking about the share arc output? How would that help?
+
+**Person 2:** Uh, how that help? I think that's layer two uh W L2W2. So,
+
+**Person 1:** After the normalization, yes.
+
+**Person 2:** After normalization. So the reason why the the values are No, in the last layer, they directly copied the last layer of UniArc as the share arc output. So they're same thing, probably. Um
+
+**Person 1:** All right.
+
+**Person 2:** but it doesn't matter because uh it's it's it's just very close to the label, so uh it should be probably good enough. Uh how to how to justify this? The middle part The middle part doesn't help. It's actually hurt. That's some very surprising. Uh Yeah, I think I think before we conclude anything, uh can you actually help uh um running some bigger scale experiment like the full flow job to calculate the feature importance.
+
+**Person 1:** The full
+
+**Person 2:** I think we are we are we are at the the time we can I think we can um we can run some job like that.
+
+**Person 1:** Okay. Um, so just to back up this and there's a lot of things to discuss. Let me just write these down. So one thing that you had mentioned as follow-ups, um, impression level analysis. And then you mentioned in the table with the NE values should also like have a column for the impression level NE. Right?
+
+**Person 2:** Yes, yes. I think you already have those data, so uh I would generally want you to come up with a hypothesis, right? So uh what actually um which layer should be So the the core question is which layer we should select.
+
+**Person 1:** Yes.
+
+**Person 2:** And which layer we can we should select, but if we some other layers exist, this layer can be ignored. Like because of they have correlation.
+
+**Person 1:** But we just saw there wasn't
+
+**Person 2:** Yeah, so is it it's possible like to answer the question uh if not then is it so right? It's hypothesis.
+
+**Person 1:** Okay.
+
+**Person 2:** And just like uh prove or disprove it. Uh it's same thing. So you just want to um it just have to come up with the hypothesis and dis- or disprove or prove it. Um I think the second This is the second research question. Uh and third research question is like when you actually seeing some layers are better, uh stronger, um and why? I think that's the that's the third third one. So like so currently we we saw the middle uh some some middle part of the layers seems very is it hurts the NE. Uh and and you need to figure out why. Um, and then you come up with other a subset of hypothesis to answer answer a question why and design some experiment to to justify your your your opinion. So yeah, that's a that's a that's a kind of chain of thought. Like you need a hypothesis like two top layer two top level research question, and for each set of research question you have you have a lot of observations. Some are observation are very suspicious. And then you have more hypothesis to uh to address that concern. And then you will see more concerns and then you need more lower level hypothesis to justify that. Uh and until you have everything kind of concluded and answered, uh then that would be your thesis. That's that's yeah, that's basically how how research work. Um, and uh yeah, I think you can just follow this two top level research question. One is which layer we should select and which layer we can omit. Like basically which one which layer we should select is kind of importance. And which layer we can submit We can omit uh is it all about correlation, like uh dependencies, right? Some layers may depend on others and then their value become lower. Um, yeah. So I think those thing this is two main question you want to answer. Um, and then you have a lot of other sub-questions uh you need to address. And you can before you run any experiment, you can organize current result to answer those two questions and if there's any uh like uh like like unclear problem, uh you need to write it down and uh you uh you need to write it and then trying to come up with some hypothesis. Um, it's okay if you don't have all the experiment completed, but you should have all the like hypothesis. Uh, like for each observation you saw. And uh yeah. So I think that's that's kind of how you going to organize your your current write-up into a into a uh into a like uh kind of post or notes or paper or report.
+
+**Person 1:** Okay. Yeah, no, I definitely see what you're saying. Uh, so like right now what I should be doing is just take the results I have, have a hypothesis and then show if those two questions or hypotheses are proven or disproven with follow-ups. But in terms of actual follow-ups, what I should do we should do is um move on to the GPU dev server or run bigger jobs to see if these findings scale from what we're looking at. Um, so just one in terms of the metrics that we went over like rank, um, correlation, uh, there are several others that I jotted down that I looked up. Um, is there anything other specific like methods uh, that you can think of that I didn't do or um, yeah, I have to go through down like a list to think about all this. Um,
+
+**Person 2:** Yeah, I I need to go, but uh
+
+**Person 1:** Okay, okay. Yeah.
+
+**Person 2:** Yeah, I do have a uh I do have a like a recipe or a feature importance recipe for flow job and I actually learned it from from Claude. Uh I will share with you. You can you can ask your agent to to follow up.
+
+**Person 1:** Okay, yeah. That would be helpful if you share it. I'll I will follow up with these and also present some findings during today's meeting.
+
+**Person 2:** Yes. Yes. But you don't don't need to run all the experiments. You only need to run experiment when you have some puzzle, like you need to address the problem and you this can give you a tool to uh to further understand the problem. Um, but yeah, based on the current result, you already have some some conclusion and uh kind of a story you can write. You need to reorganize those to into a uh into a like better like paper or report.
+
+**Person 1:** Okay. But from your your for this just one last question from your interpretation, you think right now that the very last layer is all that matters at this point based on
+
+**Person 2:** Uh I I have a Yeah, so based on your observation, it seems yes. Um, but it's quite different from what we saw before. Uh before is all pretty equally important, but now if there's some some layers actually uh hurt the NE. Uh, they're not likely help them. So I'm I'm actually concerning about like if it's a rank collapse or some training issue or some other issue.
+
+**Person 1:** Or dependencies or something.
+
+**Person 2:** Uh a little bit different because you you remove it, they're NE improved. Uh, it's not dependencies, it kind of a negative correlation. So you have to run but uh you can think of uh into it.
+
+**Person 1:** Okay, okay. Thank you.
